@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Sahana N Angadi, a Computer Science and Engineering student at REVA University.">
+  <title>Sahana N Angadi | Student Developer</title>
+  <style>
+    :root {
+      --bg: #090b16;
+      --surface: #111528;
+      --surface-2: #171c33;
+      --text: #f4f5ff;
+      --muted: #a6acc7;
+      --purple: #9b7bff;
+      --blue: #55b8ff;
+      --line: rgba(178, 185, 235, .14);
+      --gradient: linear-gradient(115deg, #a27cff, #55b8ff);
+      --shadow: 0 18px 55px rgba(0, 0, 0, .28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% 5%, rgba(119, 83, 255, .15), transparent 32rem),
+        radial-gradient(ellipse at 90% 28%, rgba(42, 153, 255, .10), transparent 28rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    .nav-wrap {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(9, 11, 22, .82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.15rem; }
+    .brand span { color: var(--purple); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
+    .nav-links a { color: var(--muted); font-size: .88rem; transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--text); }
+    .hero { min-height: 620px; display: grid; grid-template-columns: 1.35fr .8fr; align-items: center; gap: 60px; padding: 92px 0 80px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #c7baff; border: 1px solid rgba(162,124,255,.3); background: rgba(162,124,255,.08); padding: 7px 13px; border-radius: 999px; font-size: .78rem; font-weight: 650; letter-spacing: .04em; }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #9b7bff; box-shadow: 0 0 12px #9b7bff; }
+    h1 { font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1.02; letter-spacing: -.065em; margin: 24px 0 18px; }
+    .gradient-text { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { max-width: 620px; color: var(--muted); font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; padding: 12px 18px; border-radius: 12px; font-weight: 700; font-size: .9rem; border: 1px solid var(--line); transition: transform .2s, border-color .2s, background .2s; }
+    .btn:hover { transform: translateY(-3px); border-color: rgba(162,124,255,.55); }
+    .btn-primary { color: #0a0c18; border: 0; background: var(--gradient); }
+    .btn-secondary { background: rgba(255,255,255,.035); }
+    .hero-card { position: relative; padding: 30px; border-radius: 26px; background: linear-gradient(145deg, rgba(30,35,65,.96), rgba(15,19,36,.96)); border: 1px solid rgba(162,124,255,.22); box-shadow: var(--shadow); overflow: hidden; }
+    .hero-card::before { content: ""; position: absolute; width: 190px; height: 190px; right: -75px; top: -85px; border-radius: 50%; background: rgba(85,184,255,.18); filter: blur(5px); }
+    .avatar { width: 76px; height: 76px; display: grid; place-items: center; border-radius: 22px; background: var(--gradient); color: #090b16; font-size: 1.7rem; font-weight: 900; letter-spacing: -.08em; margin-bottom: 25px; }
+    .hero-card h2 { margin: 0 0 4px; font-size: 1.35rem; }
+    .hero-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .mini-line { height: 1px; background: var(--line); margin: 22px 0; }
+    .quick-facts { display: grid; gap: 13px; }
+    .fact { display: flex; justify-content: space-between; gap: 15px; font-size: .86rem; }
+    .fact span:first-child { color: var(--muted); }
+    .fact span:last-child { text-align: right; font-weight: 650; }
+    section { padding: 76px 0; }
+    .section-heading { margin-bottom: 32px; }
+    .section-kicker { color: var(--blue); text-transform: uppercase; letter-spacing: .15em; font-size: .72rem; font-weight: 800; }
+    h2.section-title { margin: 7px 0 0; font-size: clamp(2rem, 4vw, 2.7rem); letter-spacing: -.045em; line-height: 1.15; }
+    .section-intro { color: var(--muted); max-width: 650px; margin: 12px 0 0; }
+    .about-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 22px; }
+    .panel, .project-card, .activity-card, .contact-card { background: rgba(17,21,40,.82); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }
+    .panel { padding: 28px; }
+    .panel p { color: var(--muted); margin: 0 0 14px; }
+    .panel p:last-child { margin-bottom: 0; }
+    .interest-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .chip { color: #d7d9f1; background: rgba(155,123,255,.1); border: 1px solid rgba(155,123,255,.18); border-radius: 999px; padding: 7px 11px; font-size: .78rem; }
+    .goal-card { display: flex; flex-direction: column; justify-content: center; background: linear-gradient(145deg, rgba(99,76,177,.18), rgba(36,105,155,.13)); }
+    .goal-card .goal-mark { font-size: 1.8rem; margin-bottom: 10px; }
+    .goal-card h3 { margin: 0 0 8px; }
+    .goal-card p { margin: 0; }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project-card { padding: 24px; position: relative; overflow: hidden; transition: transform .22s, border-color .22s; }
+    .project-card:hover { transform: translateY(-5px); border-color: rgba(155,123,255,.45); }
+    .project-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .project-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 13px; background: rgba(155,123,255,.13); font-size: 1.25rem; }
+    .project-number { color: #737b9e; font-size: .78rem; font-weight: 800; letter-spacing: .1em; }
+    .project-card h3 { margin: 0 0 8px; font-size: 1.13rem; }
+    .project-card p { color: var(--muted); margin: 0; font-size: .9rem; }
+    .project-note { display: inline-block; margin-top: 17px; color: #bcaaff; font-size: .76rem; font-weight: 700; }
+    .skills-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 22px; }
+    .skills-copy { color: var(--muted); }
+    .skill-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .skill-group { padding: 21px; background: rgba(17,21,40,.82); border: 1px solid var(--line); border-radius: 17px; }
+    .skill-group h3 { font-size: .92rem; margin: 0 0 14px; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tags span { background: var(--surface-2); border: 1px solid var(--line); padding: 6px 10px; border-radius: 8px; color: #c8cce4; font-size: .77rem; }
+    .activity-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    .activity-card { padding: 21px; display: flex; gap: 15px; }
+    .activity-index { flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: rgba(85,184,255,.12); color: var(--blue); font-weight: 800; font-size: .82rem; }
+    .activity-card h3 { font-size: .96rem; margin: 0 0 5px; }
+    .activity-card p { color: var(--muted); font-size: .84rem; margin: 0; }
+    .repo-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .repo-link { color: #c7baff; font-size: .84rem; font-weight: 700; border-bottom: 1px solid rgba(155,123,255,.4); padding-bottom: 3px; }
+    .repo-link:hover { color: var(--blue); border-color: var(--blue); }
+    .contact-card { padding: 32px; display: flex; align-items: center; justify-content: space-between; gap: 25px; background: linear-gradient(110deg, rgba(111,79,203,.16), rgba(39,121,173,.12)); }
+    .contact-card h3 { margin: 0 0 7px; font-size: 1.35rem; }
+    .contact-card p { color: var(--muted); margin: 0; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0; color: #7f86a5; font-size: .8rem; }
+    footer .container { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 5px; }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; gap: 35px; min-height: auto; padding-top: 72px; }
+      .hero-card { max-width: 520px; }
+      .about-grid, .skills-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(100% - 30px, 1100px); }
+      nav { align-items: flex-start; flex-direction: column; padding: 15px 0; gap: 10px; }
+      .nav-links { gap: 9px 16px; }
+      .nav-links a { font-size: .8rem; }
+      .projects-grid, .activity-list, .skill-groups { grid-template-columns: 1fr; }
+      section { padding: 58px 0; }
+      .contact-card { align-items: flex-start; flex-direction: column; padding: 25px; }
+      h1 { font-size: clamp(2.8rem, 15vw, 4.4rem); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#home">Sahana<span>.</span></a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#activities">Activities</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <header class="container hero" id="home">
+      <div>
+        <span class="eyebrow">3rd Semester · B.Tech CSE · REVA University</span>
+        <h1>Hi, I'm<br><span class="gradient-text">Sahana N Angadi.</span></h1>
+        <p class="hero-copy">A student developer exploring code, creating practical projects, and learning something new with every build.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-secondary" href="https://github.com/sahananangadi-droid" target="_blank" rel="noopener noreferrer">Visit GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Introduction card">
+        <div class="avatar" aria-hidden="true">SA</div>
+        <h2>Student Developer</h2>
+        <p>Computer Science &amp; Engineering</p>
+        <div class="mini-line"></div>
+        <div class="quick-facts">
+          <div class="fact"><span>University</span><span>REVA University</span></div>
+          <div class="fact"><span>Based in</span><span>Bengaluru, India</span></div>
+          <div class="fact"><span>Currently exploring</span><span>Web &amp; Cloud</span></div>
+        </div>
+      </aside>
+    </header>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">A little about me</div>
+          <h2 class="section-title">Curious by nature. Learning by building.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>I am a Computer Science and Engineering student at REVA University, Bengaluru. I enjoy learning programming and building practical projects that help me understand how technology works.</p>
+            <p>I am currently learning Python, C, Java, HTML and CSS, and I am interested in exploring cloud computing and web development. I like taking on new challenges, practising problem-solving, and improving step by step.</p>
+            <p>Beyond technology, I enjoy acting, dancing and reading. These interests give me creative ways to express myself and learn outside the classroom.</p>
+            <div class="interest-list">
+              <span class="chip">Programming</span><span class="chip">Web Development</span><span class="chip">Cloud Computing</span><span class="chip">Acting</span><span class="chip">Dancing</span><span class="chip">Reading</span>
+            </div>
+          </div>
+          <div class="panel goal-card">
+            <div class="goal-mark" aria-hidden="true">✦</div>
+            <h3>My career goal</h3>
+            <p>To become a good software developer, keep growing through hands-on learning, and contribute to open-source projects.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Selected work</div>
+          <h2 class="section-title">Student projects</h2>
+          <p class="section-intro">A selection of student projects that reflect my interests in software development, practical problem-solving, and exploring different areas of technology.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-top"><div class="project-icon" aria-hidden="true">🎟️</div><span class="project-number">01 / PROJECT</span></div>
+            <h3>IPL Ticket Booking System</h3>
+            <p>This student project focuses on the IPL ticket-booking process, with an emphasis on presenting the topic in a clear and organised way.</p>
+            <span class="project-note">Sports ticketing</span>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><div class="project-icon" aria-hidden="true">💸</div><span class="project-number">02 / PROJECT</span></div>
+            <h3>Expense Tracker</h3>
+            <p>This student project explores expense tracking and the importance of keeping personal spending records organised.</p>
+            <span class="project-note">Expense management</span>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><div class="project-icon" aria-hidden="true">✓</div><span class="project-number">03 / PROJECT</span></div>
+            <h3>Task Manager</h3>
+            <p>This student project focuses on organising tasks and presenting to-do activities in a structured and manageable way.</p>
+            <span class="project-note">Task organisation</span>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><div class="project-icon" aria-hidden="true">📹</div><span class="project-number">04 / PROJECT</span></div>
+            <h3>CCTV AI Dashboard using Python</h3>
+            <p>This student project explores the use of Python, AI, and a dashboard-based approach in the context of CCTV systems.</p>
+            <span class="project-note">Python · CCTV · AI</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">My toolkit</div>
+          <h2 class="section-title">Skills I'm building</h2>
+        </div>
+        <div class="skills-layout">
+          <p class="skills-copy">I am strengthening my programming fundamentals and learning to use development tools through coursework, practice problems, and personal projects.</p>
+          <div class="skill-groups">
+            <div class="skill-group"><h3>Programming</h3><div class="skill-tags"><span>C</span><span>Python</span><span>Java</span></div></div>
+            <div class="skill-group"><h3>Web</h3><div class="skill-tags"><span>HTML</span><span>CSS</span></div></div>
+            <div class="skill-group"><h3>Developer tools</h3><div class="skill-tags"><span>Git</span><span>GitHub</span></div></div>
+            <div class="skill-group"><h3>Core concepts</h3><div class="skill-tags"><span>Basic data structures</span><span>Problem solving</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="activities">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Learning in action</div>
+          <h2 class="section-title">Activities &amp; learning</h2>
+          <p class="section-intro">Small steps that are helping me become more comfortable with development tools, collaboration, and coding practice.</p>
+        </div>
+        <div class="activity-list">
+          <article class="activity-card"><div class="activity-index">01</div><div><h3>VS Code and C compiler setup</h3><p>Set up Visual Studio Code and a C compiler to get started with programming practice.</p></div></article>
+          <article class="activity-card"><div class="activity-index">02</div><div><h3>Hello World on GitHub</h3><p>Created a Hello World repository and practised pushing the project to GitHub.</p></div></article>
+          <article class="activity-card"><div class="activity-index">03</div><div><h3>Collaborative coding</h3><p>Explored GitLens and Live Share for reviewing code and collaborating in real time.</p></div></article>
+          <article class="activity-card"><div class="activity-index">04</div><div><h3>LeetCode practice using C</h3><p>Practised coding problems using C to improve programming logic and problem-solving skills.</p></div></article>
+        </div>
+        <div class="repo-links">
+          <a class="repo-link" href="https://github.com/sahananangadi-droid/hello-world" target="_blank" rel="noopener noreferrer">Hello World repository ↗</a>
+          <a class="repo-link" href="https://github.com/sahananangadi-droid/leetcode-solutions" target="_blank" rel="noopener noreferrer">LeetCode Solutions repository ↗</a>
+          <a class="repo-link" href="https://github.com/sahananangadi-droid" target="_blank" rel="noopener noreferrer">View all GitHub work ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Let's connect</div>
+          <h2 class="section-title">Contact</h2>
+        </div>
+        <div class="contact-card">
+          <div><h3>Find me on GitHub</h3><p>Explore my repositories, coding practice, and learning progress.</p></div>
+          <a class="btn btn-primary" href="https://github.com/sahananangadi-droid" target="_blank" rel="noopener noreferrer">sahananangadi-droid ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container"><span>© 2026 Sahana N Angadi</span><span>Built with HTML &amp; CSS · Learning one project at a time</span></div>
+  </footer>
+</body>
+</html>
